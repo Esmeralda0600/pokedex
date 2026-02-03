@@ -1,4 +1,6 @@
 import React from 'react'
+import Link from "next/link";
+
 
 interface PokeInterface{
     params:{
@@ -15,6 +17,14 @@ export default async function PokesPage(props:PokeInterface) {
   return (
     <div className="flex justify-center items-center min-h-svh bg-gradient-to-br from-amber-100 to-orange-200">
       <div className="max-w-180 mx-auto ">
+        <Link
+  href="/pokes"
+  className="inline-flex items-center gap-2 mb-4 px-4 py-2 rounded-full 
+             bg-amber-500 text-white font-semibold hover:bg-amber-600 transition"
+>
+  ← Volver
+</Link>
+
         <div className="relative flex flex-col text-gray-700 bg-white shadow-md bg-clip-border rounded-xl w-96">
           <div className="relative h-80 bg-gradient-to-b from-amber-200 to-transparent">
             <img
