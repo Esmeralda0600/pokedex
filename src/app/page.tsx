@@ -1,65 +1,65 @@
 import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+const ids = Array.from({ length: 151 }, (_, i) => i + 1); // 1–20
+
+async function getPokemon(id: number) {
+  const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`, {
+    cache: "no-store",
+  });
+  if (!res.ok) return null;
+  return res.json();
+}
+
+export default async function PokesPage() {
+  const pokemons = await Promise.all(
+    ids.map(async (id) => {
+      const data = await getPokemon(id);
+      return {
+        id,
+        name: data?.name,
+        image: data?.sprites.other["official-artwork"].front_default,
+      };
+    })
+  );
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 min-h-svh bg-amber-500/10">
+      {pokemons.map((p) => (
+        <Link
+          key={p.id}
+          href={`/pokes/${p.id}`}
+          className="m-4"
+        >
+          <div className="text-center flex flex-col gap-2 bg-white rounded-lg shadow-md hover:scale-105 transition">
+
+            {p.image ? (
+              <div className="relative h-56 bg-gradient-to-b from-amber-100 to-transparent">
+                <Image
+                  src={p.image}
+                  alt={p.name}
+                  fill
+                  className="object-contain p-6"
+                />
+              </div>
+
+              
+            ) : (
+              <div className="h-64 flex items-center justify-center">
+                Imagen no disponible
+              </div>
+            )}
+
+            <div className="p-4">
+                <p className="text-xs text-gray-400">#{p.id}</p>
+              <h3 className="text-lg font-semibold capitalize">
+                {p.name}
+              </h3>
+            </div>
+          </div>
+          
+        </Link>
+      ))}
     </div>
   );
 }
