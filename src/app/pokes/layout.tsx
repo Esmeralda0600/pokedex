@@ -25,7 +25,12 @@ export default function PokesLayout({
   return (
     <div className="min-h-screen flex flex-col" >
             <nav className="w-full flex items-center justify-center bg-gray-500 p-4 gap-4 mb-1 sm:px-4 lg:px-8">
-                <div className="flex flex-1 items-center sm:flex-col lg:flex-row lg:justify-center gap-2 sm:items-stretch sm:justify-start  ">
+                <div className=" flex gap-3
+  overflow-x-auto
+  sm:overflow-visible
+  whitespace-nowrap
+  sm:flex-wrap
+  lg:justify-center  ">
                      
 
                     {

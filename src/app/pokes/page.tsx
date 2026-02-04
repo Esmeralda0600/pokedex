@@ -24,7 +24,13 @@ export default async function PokesPage() {
   );
 
   return (
-    <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 min-h-svh bg-amber-500/10">
+    <div className="grid grid-cols-1 
+  sm:grid-cols-2 
+  md:grid-cols-3 
+  lg:grid-cols-4 
+  gap-4 sm:gap-6
+  p-4 sm:p-6 lg:p-8
+  min-h-svh bg-amber-500/10">
       {pokemons.map((p) => (
         <Link
           key={p.id}
@@ -34,7 +40,9 @@ export default async function PokesPage() {
           <div className="text-center flex flex-col gap-2 bg-white rounded-lg shadow-md hover:scale-105 transition">
 
             {p.image ? (
-              <div className="relative h-56 bg-gradient-to-b from-amber-100 to-transparent">
+              <div className=" relative 
+  h-40 sm:h-48 lg:h-56 
+  bg-gradient-to-b from-amber-100 to-transparent">
                 <Image
                   src={p.image}
                   alt={p.name}
